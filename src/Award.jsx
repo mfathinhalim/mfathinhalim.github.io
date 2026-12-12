@@ -13,6 +13,29 @@ function Award() {
       imgs: ["/Fathins/Fathin.jpg"],
       pdfs: [],
     },
+        {
+      name: "Silver Medalist in ISIF by IYSA and FMIPA UI",
+      year: "2026",
+      desc: `Won silver medal in the 2026 ISIF competition as team with school's name (SMA Negeri 1 Rejang Lebong), an International Science Competition gathering
+        participants from all over Indonesia and others country.`,
+      link: "https://www.youtube.com/live/6c83UwMp-Mg?si=zIuITTI33_MIsQ8R&t=5056",
+      linkLabel: "Awarding Ceremony",
+      imgs: [
+        "/Screenshot/ISIF.png",
+      ],
+      pdfs: [{ label: "Certificate", url: "/PDF/Setifikat ISIF.pdf" }],
+    },
+    {
+      name: "1st place on Math Expo Vlog from IAIN Curup",
+      year: "2026",
+      desc: `Won 1st place in the 2026 Math Expo Vlog competition, a Local Math Competition from IAIN Curup`,
+      link: "https://www.instagram.com/p/DeoB08PvLYI/",
+      linkLabel: "Watch video",
+      imgs: [
+        "/Screenshot/MATHEXPO.png",
+      ],
+      pdfs: [{ label: "Certificate", url: "/PDF/Setifikat Lomba Vlog IAIN.pdf" }],
+    },
     {
       name: "1st place DIMSA Fair 2021, Social Sciences branch",
       year: "2021",

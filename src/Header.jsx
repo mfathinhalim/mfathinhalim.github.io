@@ -230,7 +230,7 @@ function Header() {
               isMiniHeader ? "opacity-0" : "opacity-100"
             }`}
           >
-            5 Years Exp
+            6 Years Exp
             <span className="absolute bottom-0 left-0 w-full h-1 bg-current transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
           </button>
         </div>

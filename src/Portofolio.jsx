@@ -102,7 +102,15 @@ function Portfolio({ max }) {
       develop: ["Website", "Mobile"],
       date: "June 2023",
     },
-
+{
+      image: "/Screenshot/Sebuah Sisi Lain dari Sejarah.png",
+      title: "Sebuah Sisi Lain Dari Sejarah",
+      desc: "Game narrative adventure 2d pixel art. Dibuat dalam waktu 10 hari disaat UAS untuk Arkavidia 11.0 | Gamevidia",
+      link: "https://mfathinhalim.itch.io/sisi-lain-sejarah",
+      framework: ["Unity", "Pixel Art", "Narrative Game"],
+      develop: ["Game Development"],
+      date: "December 2026",
+    },
     {
       image: "/Screenshot/Screenshot%20(2).png",
       title: "Yunation",

@@ -38,10 +38,16 @@ function Path() {
     },
     {
       date: "2025",
-      title: "Present",
+      title: "Entering Highschool",
       description:
         "Still learning and create connection with other cool developer. At may 2025, i also participated on Google Developer Group Bandung to learning something new and meet with the developer community.",
     },
+    {
+      date: "2026",
+      title: "Searching for competition and experience",
+      description:
+        "Searching for competition and experience to improve my skills and knowledge, also Silver Medalist on ISIF by IYSA and FMIPA UI",
+    }
   ];
 
   return (

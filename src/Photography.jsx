@@ -1,173 +1,150 @@
-import React, { useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(ScrollTrigger);
+"use client";
+
+import { useState } from "react";
 
 function Photography() {
-  const Photographys = [
+  const photographys = [
     "/Fathins/sigma.jpg",
     "/Fathins/Fathin.jpg",
     "/Fathins/Fathin (7).jpg",
     "/Fathins/Fathin (5).png",
-    "/Fathins/Fathin (2).png",
     "/Fathins/banner.jpg",
+    "/Fathins/Fathin (2).png",
     "/Fathins/Fathin (3).png",
     "/Fathins/Fathin (6).png",
-    "/Photography/image (1).jpg",
-    "/Photography/image (2).jpg",
-    "/Fathins/Fathin (1).png",
     "/Photography/image (3).jpg",
-    "/Photography/image (4).jpg",
+    "/Fathins/image-82.webp",
+    "/Fathins/Fathin (1).png",
     "/Photography/image (5).jpg",
   ];
 
-  const introSectionRef = useRef(null);
-  const imagesRef = useRef([]);
-  const titleRef = useRef(null);
-  const instagramRef = useRef(null);
+  const [selectedImage, setSelectedImage] = useState(null);
 
-  useGSAP(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: introSectionRef.current,
-        start: "top top",
-        end: "+=300%", 
-        pin: true,     
-        scrub: 1,      
-      }
-    });
-
-    // POSISI ENDING YANG TETAP MESSY/ACAK (Hanya digeser menjauh dari tengah agar teks kebaca)
-    const scatteredPositionsEnd = [
-      { x: "-26vw", y: "-26vh", r: 12 },   
-      { x: "28vw",  y: "-20vh", r: -8 },   
-      { x: "-28vw", y: "26vh",  r: 6 },    
-      { x: "26vw",  y: "22vh",  r: -14 },  
-      { x: "-32vw", y: "-10vh", r: -9 },   
-      { x: "32vw",  y: "-4vh",  r: 7 },    
-      { x: "-18vw", y: "30vh",  r: -5 },   
-      { x: "16vw",  y: "28vh",  r: 11 },   
-      { x: "-36vw", y: "4vh",   r: 8 },    
-      { x: "35vw",  y: "-28vh", r: -10 },  
-      { x: "-10vw", y: "-30vh", r: 5 },    
-      { x: "12vw",  y: "-26vh", r: -6 },   
-      { x: "-34vw", y: "16vh",  r: -11 },  
-      { x: "30vw",  y: "10vh",  r: 4 },    
-    ];
-
-    // 1. ANIMASI TRANSISE MEJA BERANTAKAN A -> MEJA BERANTAKAN B
-    imagesRef.current.forEach((img, index) => {
-      if (!img) return;
-
-      const targetPos = scatteredPositionsEnd[index % scatteredPositionsEnd.length];
-
-      tl.to(img, {
-        x: targetPos.x,
-        y: targetPos.y,
-        rotation: targetPos.r, // Berputar acak ke posisi kemiringan baru
-        scale: 0.93,          // Efek visual kertas agak merapat ke meja
-        duration: 2,
-        ease: "power2.out"
-      }, 0);
-    });
-
-    // 2. ANIMASI TEXT REVEAL
-    tl.fromTo(titleRef.current, 
-      { scale: 2, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 1.2, ease: "back.out(1.2)" },
-      0
-    );
-
-    tl.to(titleRef.current, { opacity: 0, scale: 0.8, duration: 0.8 }, 1.2);
-
-    tl.fromTo(instagramRef.current,
-      { scale: 0.8, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 1, ease: "power2.out" },
-      1.4
-    );
-
-  }, { scope: introSectionRef });
+  // Custom asymmetric gallery layout
+  const patterns = [
+    "col-span-1 row-span-2",
+    "col-span-1 row-span-1",
+    "col-span-1 row-span-1",
+    "col-span-1 row-span-2",
+    "col-span-1 row-span-1",
+    "col-span-1 row-span-2",
+    "col-span-1 row-span-1",
+    "col-span-1 row-span-1",
+    "col-span-1 row-span-1",
+    "col-span-1 row-span-1",
+    "col-span-1 row-span-2",
+  ];
 
   return (
-    <div 
-      ref={introSectionRef} 
-      className="relative dark:text-[#edf6ea] w-full h-screen flex items-center justify-center overflow-hidden select-none"
-    >
-      {/* GALLERY FATHIN FRAME */}
-      <div
-        ref={titleRef}
-        className="absolute z-20 pointer-events-none px-6 py-4 bg-white/95 dark:bg-[#060b04]/95 backdrop-blur-sm border-2 border-zinc-200 dark:border-zinc-700 shadow-xl rounded-sm text-center max-w-sm md:max-w-xl"
+    <section className="relative w-full min-h-screen overflow-hidden py-24 px-5 md:px-12">
+
+      {/* Header */}
+      <div className="relative max-w-7xl mx-auto mb-10">
+
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 text-zinc-600 dark:text-zinc-400">
+
+          <div>
+                  <h3
+        data-aos="fade-up"
+        data-aos-easing="linear"
+        data-aos-duration={1000}
+        className="text-5xl my-3 dark:text-white"
+        style={{ fontWeight: "bold" }}
       >
-        <h2 className="text-5xl font-bold tracking-wider">
-          Gallery Fathin
-        </h2>
+        Gallery
+      </h3>
+          </div>
+        </div>
       </div>
 
-      {/* INSTAGRAM FRAME */}
-      <div 
-        ref={instagramRef}
-        className="absolute z-20 pointer-events-auto mx-4 px-6 py-4 md:px-12 md:py-6 bg-white/95 dark:bg-zinc-800/95 backdrop-blur-sm border border-dashed border-zinc-200 dark:border-zinc-700 shadow-xl flex flex-col items-center justify-center max-w-xl text-center opacity-0 rounded-sm"
-      >
-        <h1 className="text-xl font-semibold tracking-wide font-sans mb-2">
-          Also more on my Instagram
-        </h1>
-        <a 
-          href="https://instagram.com/mfathinhalim" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="font-semibold underline hover:text-zinc-500 transition text-base relative z-30"
+      {/* Gallery Grid */}
+
+{/* Gallery Grid */}
+<div className="relative max-w-7xl mx-auto">
+
+  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+
+    {photographys.map((image, index) => {
+      const layouts = [
+        "col-span-1 md:col-span-2",
+        "col-span-1",
+        "col-span-1",
+        "col-span-1",
+        "col-span-1 md:col-span-2",
+        "col-span-1",
+        "col-span-1",
+        "col-span-1",
+      ];
+
+      return (
+        <div
+          key={image}
+          onClick={() => setSelectedImage(image)}
+          className={`
+            relative group overflow-hidden bg-[#181816]
+            cursor-zoom-in
+            ${layouts[index % layouts.length]}
+          `}
         >
-          @mfathinhalim ↗
-        </a>
-      </div>
+          <div className="relative w-full h-[220px] md:h-[300px] overflow-hidden">
+            <img
+              src={image}
+              alt={`Photography ${index + 1}`}
+              loading="lazy"
+              className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:brightness-75"
+            />
+          </div>
 
-      {/* COMPONENT FOTO DI ATAS MEJA */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none flex items-center justify-center">
-        {Photographys.map((photo, index) => {
-          
-          // KOORDINAT POSISI AWAL (MESSY FORMATION 1)
-          const scatteredPositionsStart = [
-            { x: "-18vw", y: "-22vh", r: -8 },   
-            { x: "16vw",  y: "-26vh", r: 6 },    
-            { x: "-24vw", y: "18vh",  r: -12 },  
-            { x: "22vw",  y: "24vh",  r: 10 },   
-            { x: "-12vw", y: "-8vh",  r: 4 },    
-            { x: "14vw",  y: "-6vh",  r: -5 },   
-            { x: "-8vw",  y: "22vh",  r: 7 },    
-            { x: "10vw",  y: "16vh",  r: -9 },   
-            { x: "-28vw", y: "-5vh",  r: -6 },   
-            { x: "28vw",  y: "-12vh", r: 11 },   
-            { x: "-5vw",  y: "-28vh", r: -4 },   
-            { x: "6vw",   y: "-20vh", r: 5 },    
-            { x: "-16vw", y: "5vh",   r: -7 },   
-            { x: "20vw",  y: "4vh",   r: 3 },    
-          ];
+          {/* Hover overlay */}
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-4 md:p-5 bg-gradient-to-t from-black/70 to-transparent">
 
-          const current = scatteredPositionsStart[index % scatteredPositionsStart.length];
+            <span className="text-[10px] tracking-[0.3em] uppercase text-white/70">
+              Photograph
+            </span>
 
-          return (
-            <div
-              key={index}
-              ref={(el) => (imagesRef.current[index] = el)}
-              className="absolute w-[24vw] h-[16vh] md:w-[13vw] md:h-[18vh] shadow-md border border-zinc-200 dark:border-zinc-800 will-change-transform"
-              style={{ 
-                transform: `translate(${current.x}, ${current.y}) rotate(${current.r}deg)`,
-                zIndex: index + 1 
-              }}
-            >
-              <img 
-                src={photo} 
-                className="w-full h-full object-cover" 
-                alt={`scattered-img-${index}`} 
-                loading="eager"
-              />
-            </div>
-          );
-        })}
-      </div>
-    </div>
+            <span className="font-serif italic text-xl text-white mt-1">
+              No. {String(index + 1).padStart(2, "0")}
+            </span>
+
+          </div>
+        </div>
+      );
+    })}
+
+  </div>
+
+</div>
+
+
+      {/* Lightbox */}
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-5 md:p-12"
+          onClick={() => setSelectedImage(null)}
+        >
+
+          {/* Close button */}
+          <button
+            onClick={() => setSelectedImage(null)}
+            className="absolute top-6 right-8 text-white text-4xl hover:text-[#c4a77d] transition-colors"
+            aria-label="Close image"
+          >
+            ×
+          </button>
+
+          {/* Selected image */}
+          <img
+            src={selectedImage}
+            alt="Selected photograph"
+            className="max-w-full max-h-[85vh] object-contain animate-in fade-in zoom-in-95 duration-300"
+            onClick={(e) => e.stopPropagation()}
+          />
+
+        </div>
+      )}
+
+    </section>
   );
 }
 

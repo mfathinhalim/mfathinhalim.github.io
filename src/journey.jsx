@@ -14,6 +14,7 @@ import Path from "./Path.jsx";
 import Footer from "./Footer.jsx";
 import Screenshoot from "./Screenshoot.jsx";
 import { ThemeProvider } from "./contect/ThemeProvider.jsx";
+import {ContactProvider} from "./contect/ContactContext.jsx";
 
 const LazyLoadIframe = ({ src }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -93,6 +94,8 @@ function App() {
 
   return (
     <ThemeProvider>
+                <ContactProvider>
+      
       <div className={`custom-cursor`} id="cursor2" ref={cursorRef} />
 
       <div className="relative z-10 dark:bg-[#060b04]">
@@ -115,6 +118,7 @@ function App() {
         </div>
         <Footer />
       </div>
+      </ContactProvider>
     </ThemeProvider>
   );
 }

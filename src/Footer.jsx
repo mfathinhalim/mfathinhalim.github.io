@@ -1,4 +1,8 @@
+import { useContact } from "./contect/ContactContext";
+
 function Footer() {
+    const { setShowContact } = useContact();
+  
   return (
     <>
       <footer className="relative text-gray-800 dark:text-[#edf6ea]/80 pb-5 pt-16 bg-white dark:bg-[#060b04] border-t border-gray-200 dark:border-gray-700/40">
@@ -12,7 +16,7 @@ function Footer() {
               bugs.
             </p>
             <a
-              href="#mail"
+              onClick={() => setShowContact(true)}
               className="inline-flex items-center px-4 py-2 border border-black dark:border-gray-600 rounded-md  hover:bg-white hover:text-black transition-all text-sm font-semibold"
             >
               Let's collaborate

@@ -113,7 +113,7 @@ function IntroDesktop({ onCheckNow }) {
             ].map((src, index) => (
               <div
                 key={index}
-                className="shrink-0 overflow-hidden rounded-xl border border-black h-[55vh]"
+                className="shrink-0 overflow-hidden border border-black h-[55vh]"
               >
                 <img
                   src={src}

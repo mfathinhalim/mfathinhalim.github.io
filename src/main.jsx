@@ -19,6 +19,7 @@ import Photography from "./Photography.jsx";
 import Service from "./Service.jsx";
 import { ContactProvider } from "./contect/ContactContext";
 import Footer from "./Footer.jsx";
+import LittleService  from "./LittleService.jsx";
 
 function App() {
   useEffect(() => {
@@ -36,6 +37,7 @@ function App() {
         <div className="relative z-10">
           <Header />
           <SkillsTools />
+          <LittleService />
           <Intro />
           <Little />
           <Service />

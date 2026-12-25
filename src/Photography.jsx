@@ -37,12 +37,12 @@ function Photography() {
   ];
 
   return (
-    <section className="relative w-full min-h-screen overflow-hidden py-24 px-5 md:px-12">
+    <section id="gallery" className="relative w-full min-h-screen overflow-hidden py-24 px-5 md:px-12">
 
       {/* Header */}
-      <div className="relative max-w-7xl mx-auto mb-10">
+      <div className="relative max-w-7xl mx-auto mb-5">
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 text-zinc-600 dark:text-zinc-400">
+        <div className="flex flex-col md:flex-row md:items-end justify-center gap-8 text-zinc-600 dark:text-zinc-400">
 
           <div>
                   <h3

@@ -17,6 +17,7 @@ import Intro from "./Intro.jsx";
 import Little from "./Little.jsx";
 import Photography from "./Photography.jsx";
 import Service from "./Service.jsx";
+import { ContactProvider } from "./contect/ContactContext";
 import Footer from "./Footer.jsx";
 
 function App() {
@@ -26,6 +27,8 @@ function App() {
 
   return (
     <ThemeProvider>
+          <ContactProvider>
+
       <ScrollBubbleBar />
       <Cursor />
       <div className="relative dark:bg-[#060b04] overflow-hidden">
@@ -100,6 +103,8 @@ function App() {
           <Footer />
         </div>
       </div>
+          </ContactProvider>
+
     </ThemeProvider>
   );
 }

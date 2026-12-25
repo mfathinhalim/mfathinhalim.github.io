@@ -3,6 +3,15 @@ import React, { useState } from "react";
 function Award() {
   const awards = [
     {
+      name: "Anugerah Kebudayaan Indonesia 2026",
+      year: "2026",
+      desc: `Wujud penghormatan negara bagi insan, komunitas, dan lembaga yang berkontribusi dalam pemajuan kebudayaan.`,
+      link: "https://www.youtube.com/live/cVMNayzDo8k?si=iD4Dat8WcEEfKWkQ&t=7036",
+      linkLabel: "View Video",
+      imgs: ["/Fathins/AKI.jpg"],
+      pdfs: [],
+    },
+    {
       name: "Award for the Rejang Language Dictionary Project",
       year: "2021",
       desc: `The Rejang Language Dictionary project preserves and promotes the community's
@@ -35,6 +44,24 @@ function Award() {
         "/Screenshot/MATHEXPO.png",
       ],
       pdfs: [{ label: "Certificate", url: "/PDF/Setifikat Lomba Vlog IAIN.pdf" }],
+    },
+    {
+      name: "1st place on Gelar Inovasi AKREL",
+      year: "2025",
+      desc: `Won 1st place in the 2025 Gelar Inovasi AKREL competition, a Local Innovation Competition from AKREL (Akademi Komunitas Rejang Lebong)`,
+      link: "",
+      linkLabel: "",
+      imgs: [],
+      pdfs: [{ label: "Certificate", url: "/PDF/JUARA1AKREL.pdf" }],
+    },
+     {
+      name: "Bronze Medalist on Indonesian Science & Keystone Innovation Award",
+      year: "2026",
+      desc: `Won bronze medal in the 2026 Indonesian Science & Keystone Innovation Award, a national competition for young innovators.`,
+      link: "",
+      linkLabel: "",
+      imgs: ["/Fathins/ISKIA.jpg"],
+      pdfs: [],
     },
     {
       name: "1st place DIMSA Fair 2021, Social Sciences branch",

@@ -1,6 +1,10 @@
+
 import React from "react";
+import { useContact } from "./contect/ContactContext";
 
 function Service() {
+  const { setShowContact } = useContact();
+
   const messages = [
     { text: "Hey there! I want to ask you something", sender: "user" },
     { text: "Hey, what can I do for you?", sender: "other" },
@@ -19,7 +23,7 @@ function Service() {
       <div
         data-aos="fade-up"
         data-aos-delay="400"
-        className="w-full  rounded-2xl flex flex-col overflow-hidden"
+        className="w-full rounded-2xl flex flex-col overflow-hidden"
       >
         <div className="px-6 py-4">
           <h1 className="dark:text-[#edf6ea] text-2xl font-bold">
@@ -39,14 +43,18 @@ function Service() {
                 }
                 alt="Bot Avatar"
               />
+
               <div className="flex flex-col space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-bold dark:text-[#edf6ea]">
                     {message.sender === "user" ? "You" : "Your Future Dev"}
                   </span>
-                  <span className="text-xs text-gray-400">just now</span>
+                  <span className="text-xs text-gray-400">
+                    just now
+                  </span>
                 </div>
-                <div className={`text-sm whitespace-pre-wrap leading-relaxed`}>
+
+                <div className="text-sm whitespace-pre-wrap leading-relaxed">
                   {message.text}
                 </div>
               </div>
@@ -54,13 +62,12 @@ function Service() {
           ))}
 
           <div className="py-4 text-center">
-            <a
-              href="https://discordapp.com/users/1156486226094870569"
-              className="inline-flex items-center w-[100%] justify-center px-5 py-3 text-base font-medium text-white bg-indigo-500 hover:bg-indigo-600 rounded-lg transition"
+            <button
+              onClick={() => setShowContact(true)}
+              className="inline-flex items-center w-full justify-center px-5 py-3 text-base font-medium text-white bg-indigo-500 hover:bg-indigo-600 rounded-lg transition"
             >
-              Chat with me
-              <i className="fa-brands fa-discord ml-2 text-lg" />
-            </a>
+              Contact Me
+            </button>
           </div>
         </div>
       </div>

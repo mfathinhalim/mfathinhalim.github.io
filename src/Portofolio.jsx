@@ -25,7 +25,7 @@ function ProjectCard({ project }) {
 
         <div className="p-5">
           <div className="overflow-x-auto">
-            <div className="flex flex-nowrap gap-2 mb-3 w-max min-w-full pb-1">
+            <div className="flex flex-nowrap gap-2 mb-3 w-max min-w-full pb-1 scrollbar-hide">
               <span className="shrink-0 px-3 py-1 text-xs font-medium rounded-full bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-gray-300">
                 {project.date}
               </span>
@@ -59,7 +59,7 @@ function ProjectCard({ project }) {
             {project.title}
           </a>
 
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed h-20 overflow-hidden">
             {project.desc}
           </p>
 

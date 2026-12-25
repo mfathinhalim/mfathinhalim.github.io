@@ -177,7 +177,7 @@ function Little() {
               data-aos-delay="400"
               className="max-w-xl text-gray-700 dark:text-[#edf6ea]/80 text-justify md:text-left text-lg mb-5"
             >
-              I’ve spent my past 5 years experience building projects both
+              I’ve spent my past 7 years experience building projects both
               independently and collaboratively. Outside of tech, I enjoy
               creative outlets like sketching and exploring storytelling often
               finding inspiration in everyday moments and digital trends.

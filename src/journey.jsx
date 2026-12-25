@@ -32,7 +32,7 @@ const LazyLoadIframe = ({ src }) => {
   }, []);
 
   return (
-    <div ref={ref} className="parallax my-3 mx-1">
+    <div ref={ref} className="parallax my-3 mb-6 mx-1">
       {isVisible && (
         <div
           style={{
@@ -104,9 +104,11 @@ function App() {
               href="https://www.youtube.com/@mfathinhalim"
               className="text-2xl my-3 sm:text-4xl pb-0 px-1 font-extrabold dark:text-[#edf6ea]"
             >
-              Check Out TVRI National Coverage About Me
+              Check Out National Television Coverage About Me
             </a>
           </article>
+          <LazyLoadIframe src="https://www.youtube.com/embed/cVMNayzDo8k?si=7Q-S15CXfkLxZSRp&amp;start=7036" />
+          <LazyLoadIframe src="https://www.youtube.com/embed/GZbUS8D6Djk?si=VzUjE97S-5-2T1oz" />
           <LazyLoadIframe src="https://www.youtube.com/embed/D34ydqP3sK8?si=2ybXlAI46BjMiECF" />
           <Award />
           <Portofolio />

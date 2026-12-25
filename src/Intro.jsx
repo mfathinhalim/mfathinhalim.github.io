@@ -88,7 +88,7 @@ function Intro() {
 function IntroDesktop({ onCheckNow }) {
   return (
     <div className="w-full py-16">
-      <div className="relative w-full min-h-[85vh] border-x-2 border-2 border-[#edf6ea] overflow-hidden">
+      <div className="relative w-full min-h-[85vh] bg-black dark:bg-[#edf6ea] overflow-hidden">
 
         {/* SCREENSHOT GALLERY */}
         <div className="w-full h-[60vh] flex items-center overflow-x-auto scrollbar-hide">
@@ -127,14 +127,14 @@ function IntroDesktop({ onCheckNow }) {
         </div>
 
         {/* TEXT PANEL */}
-        <div className="w-full p-10 flex flex-row items-center justify-between gap-6 bg-[#edf6ea] border-t border-zinc-200 dark:border-zinc-800">
+        <div className="w-full p-10 flex flex-row items-center justify-between gap-6 bg-black text-white dark:text-black dark:bg-[#edf6ea] dark:border-zinc-800">
 
           <div className="text-left max-w-xl">
-            <h2 className="text-4xl font-bold text-zinc-900">
+            <h2 className="text-4xl font-bold dark:text-zinc-900">
               My Journey of Programming
             </h2>
 
-            <p className="opacity-60 mt-3 text-lg text-zinc-700 leading-relaxed">
+            <p className="opacity-60 mt-3 text-lg dark:text-zinc-700 leading-relaxed">
               A structured collection of apps, responsive UI experiments,
               and core architectural challenges built over my timeline.
             </p>
@@ -142,7 +142,7 @@ function IntroDesktop({ onCheckNow }) {
 
           <button
             onClick={onCheckNow}
-            className="group relative overflow-hidden bg-black text-[#edf6ea] border border-black px-7 py-3.5 text-sm font-medium rounded-full transition-all duration-300 hover:bg-transparent hover:text-black hover:-translate-y-1 shadow-md"
+            className="group relative overflow-hidden bg-[#edf6ea] text-black dark:bg-black dark:text-[#edf6ea] border border-black px-7 py-3.5 text-sm font-medium rounded-full transition-all duration-300 hover:bg-transparent hover:text-black hover:-translate-y-1 shadow-md"
           >
             <span className="absolute -top-5 left-1/2 w-32 h-32 -translate-x-1/2 scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-700 pointer-events-none sparkle" />
             Check Now ↗

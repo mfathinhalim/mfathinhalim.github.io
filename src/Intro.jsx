@@ -92,7 +92,7 @@ function IntroDesktop({ onCheckNow }) {
 
         {/* SCREENSHOT GALLERY */}
         <div className="w-full h-[60vh] flex items-center overflow-x-auto scrollbar-hide">
-          <div className="flex gap-7 px-10 md:px-16 items-center">
+          <div className="flex gap-7 px-6 items-center">
             {[
               "/Screenshot/Screenshot (7).png",
               "/Screenshot/Screenshot (6).png",

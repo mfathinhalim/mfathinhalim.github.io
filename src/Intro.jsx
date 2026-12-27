@@ -86,43 +86,58 @@ function Intro() {
 // DESKTOP VERSION
 // ==========================================
 function IntroDesktop({ onCheckNow }) {
-  return (
-    <div className="w-full py-16">
-      <div className="relative w-full min-h-[85vh] bg-black dark:bg-[#edf6ea] overflow-hidden">
+  const screenshots = [
+    "/Screenshot/Screenshot (7).png",
+    "/Screenshot/Screenshot (6).png",
+    "/Screenshot/Screenshot (2).png",
+    "/Screenshot/Screenshot (3).png",
+    "/Screenshot/Screenshot (17).png",
+  ];
 
-        {/* SCREENSHOT GALLERY */}
-        <div className="w-full h-[60vh] flex items-center overflow-x-auto scrollbar-hide">
-          <div className="flex gap-7 px-6 items-center">
-            {[
-              "/Screenshot/Screenshot (7).png",
-              "/Screenshot/Screenshot (6).png",
-              "/Screenshot/Screenshot (2).png",
-              "/Screenshot/Screenshot (3).png",
-              "/Screenshot/Screenshot (17).png",
-              "/Screenshot/Screenshot (4).png",
-              "/Screenshot/Screenshot (5).png",
-              "/Screenshot/Screenshot (8).png",
-              "/Screenshot/Screenshot (9).png",
-              "/Screenshot/Screenshot (10).png",
-              "/Screenshot/Screenshot (11).png",
-              "/Screenshot/Screenshot (12).png",
-              "/Screenshot/Screenshot (13).png",
-              "/Screenshot/Screenshot (14).png",
-              "/Screenshot/Screenshot (15).png",
-              "/Screenshot/Screenshot (16).png",
-            ].map((src, index) => (
-              <div
-                key={index}
-                className="shrink-0 overflow-hidden border border-black h-[55vh]"
-              >
-                <img
-                  src={src}
-                  alt={`Screenshot ${index + 1}`}
-                  loading={index < 2 ? "eager" : "lazy"}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            ))}
+  return (
+    <div className="w-full py-10">
+      <div className="relative w-full bg-black dark:bg-[#edf6ea] overflow-hidden">
+
+        {/* SCREENSHOT COLLAGE */}
+        <div className="p-6 h-[50vh]">
+          <div className="grid grid-cols-4 grid-rows-2 gap-4 h-full">
+
+            {/* MAIN IMAGE */}
+            <div className="col-span-2 row-span-2 overflow-hidden border border-white/10 dark:border-black/10">
+              <img
+                src={screenshots[0]}
+                alt="Project showcase"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* SECOND IMAGE */}
+            <div className="col-span-2 overflow-hidden border border-white/10 dark:border-black/10">
+              <img
+                src={screenshots[1]}
+                alt="Project screenshot"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* THIRD IMAGE */}
+            <div className="overflow-hidden border border-white/10 dark:border-black/10">
+              <img
+                src={screenshots[2]}
+                alt="Project screenshot"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* FOURTH IMAGE */}
+            <div className="overflow-hidden border border-white/10 dark:border-black/10">
+              <img
+                src={screenshots[3]}
+                alt="Project screenshot"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
           </div>
         </div>
 
@@ -153,7 +168,6 @@ function IntroDesktop({ onCheckNow }) {
     </div>
   );
 }
-
 // ==========================================
 // MOBILE VERSION
 // ==========================================
